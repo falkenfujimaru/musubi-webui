@@ -1,6 +1,6 @@
 "use client";
 
-import FullScreenLoading from "@components/ui/FullScreenLoading";
+import MusubiSplash from "@/components/MusubiSplash";
 import { useLocalStorage } from "@hooks/useLocalStorage";
 import { useRedirect } from "@hooks/useRedirect";
 import { useEffect, useState } from "react";
@@ -34,12 +34,12 @@ export default function Home() {
       queryParams={queryParams}
     />
   ) : (
-    <FullScreenLoading />
+    <MusubiSplash />
   );
 }
 
 const Redirect = ({ url, queryParams }: Props) => {
   const params = queryParams && `?${queryParams}`;
   useRedirect(url == "/" ? `/peers${params}` : `${url}${params}`, true);
-  return <FullScreenLoading />;
+  return <MusubiSplash />;
 };
