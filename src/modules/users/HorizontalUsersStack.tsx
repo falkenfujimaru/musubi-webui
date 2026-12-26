@@ -58,7 +58,7 @@ export const HorizontalUsersStack = ({
                   <span className={" text-nb-gray-200"}>
                     <TextWithTooltip
                       text={
-                        user?.email === "NetBird"
+                        user?.email === "Musubi"
                           ? "System"
                           : user?.name || user?.id
                       }
@@ -67,7 +67,7 @@ export const HorizontalUsersStack = ({
                   </span>
                   <span className={"text-nb-gray-350 font-light"}>
                     <TextWithTooltip
-                      text={user?.email || "NetBird"}
+                      text={user?.email || "Musubi"}
                       maxChars={500}
                     />
                   </span>

@@ -64,7 +64,7 @@ function RDPSession({ peer, ipVersion }: Props) {
   }, [peer.ip, peer.name, connected, rdp]);
 
   /**
-   * Reset the RDP session state but keep the NetBird client connected,
+   * Reset the RDP session state but keep the Musubi client connected,
    * so a retry does not pay the full engine reconnect.
    */
   const reset = useCallback(async () => {
@@ -98,7 +98,7 @@ function RDPSession({ peer, ipVersion }: Props) {
         status = NetBirdStatus.DISCONNECTED;
       } catch (error) {
         sendErrorNotification(
-          "NetBird Connection Error",
+          "Musubi Connection Error",
           (error as Error).message,
         );
         return;
@@ -115,7 +115,7 @@ function RDPSession({ peer, ipVersion }: Props) {
         setIsNetBirdConnecting(false);
       } catch (error) {
         sendErrorNotification(
-          "NetBird Connection Error",
+          "Musubi Connection Error",
           (error as Error).message,
         );
         setIsNetBirdConnecting(false);
@@ -149,7 +149,7 @@ function RDPSession({ peer, ipVersion }: Props) {
   }, [credentials, rdpHost, rdp, reset]);
 
   /**
-   * Establish RDP session when NetBird connection is ready
+   * Establish RDP session when Musubi connection is ready
    */
   useEffect(() => {
     if (
@@ -171,14 +171,14 @@ function RDPSession({ peer, ipVersion }: Props) {
   ]);
 
   /**
-   * Display notifications for RDP and NetBird client errors
+   * Display notifications for RDP and Musubi client errors
    */
   useEffect(() => {
     if (rdp.error) {
       sendErrorNotification("RDP Error", rdp.error);
     }
     if (client.error) {
-      sendErrorNotification("NetBird Client Error", client.error);
+      sendErrorNotification("Musubi Client Error", client.error);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rdp.error, client.error]);

@@ -147,7 +147,7 @@ export const focusOpen =
    the table refresh icon, for one, spins for 0.8s after mount. */
 export const waitForMotion = () => settle(1000);
 
-/* SMIL animations (the NetBird loading icon) are frozen at their start. */
+/* SMIL animations (the Musubi loading icon) are frozen at their start. */
 export const pauseSvgAnimations = ({ canvasElement }: PlayCtx) => {
   canvasElement.querySelectorAll("svg").forEach((svg) => {
     svg.pauseAnimations();

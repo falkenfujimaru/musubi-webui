@@ -338,7 +338,7 @@ export function ExitNodeModalContent({
             <div>
               <Label>Name</Label>
               <HelpText>
-                Set an easily identifiable name for your exit node. The NetBird
+                Set an easily identifiable name for your exit node. The Musubi
                 client shows it in the exit node list.
               </HelpText>
               <Input
@@ -380,7 +380,7 @@ export function ExitNodeModalContent({
                 </>
               }
               helpText={
-                "Automatically apply this exit node to the peers that its access control policies allow. This requires NetBird client v0.55.0 or higher."
+                "Automatically apply this exit node to the peers that its access control policies allow. This requires Musubi client v0.55.0 or higher."
               }
             />
           </div>

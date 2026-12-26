@@ -54,8 +54,8 @@ export default function ClustersFeaturesCell({ cluster }: Readonly<Props>) {
       description: (
         <>
           Lets you publish services that are only reachable from peers in your
-          NetBird network. Required for{" "}
-          <span className={"font-medium text-nb-gray-100 dark:text-white"}>NetBird-Only Access</span>{" "}
+          Musubi network. Required for{" "}
+          <span className={"font-medium text-nb-gray-100 dark:text-white"}>Musubi-Only Access</span>{" "}
           and{" "}
           <span className={"font-medium text-nb-gray-100 dark:text-white"}>Proxy Cluster</span>{" "}
           target types.

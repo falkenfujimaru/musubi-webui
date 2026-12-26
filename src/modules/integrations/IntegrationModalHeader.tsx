@@ -31,7 +31,7 @@ export const IntegrationModalHeader = ({
         >
           <Image
             src={netBirdLogo}
-            alt={"NetBird"}
+            alt={"Musubi"}
             className={"rounded-[4px]"}
           />
         </div>

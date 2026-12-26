@@ -191,8 +191,8 @@ const PlansAndBillingTabContent = () => {
         <div className={"max-w-3xl"}>
           <h2>
             {subscription?.active
-              ? "Update your NetBird Plan"
-              : "Upgrade your NetBird Plan"}
+              ? "Update your Musubi Plan"
+              : "Upgrade your Musubi Plan"}
           </h2>
 
           <Paragraph>

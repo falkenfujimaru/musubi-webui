@@ -41,6 +41,7 @@ export const idpTypeLabels: Record<SSOIdentityProviderType, string> = {
   zitadel: "Zitadel",
   entra: "Microsoft Entra",
   google: "Google",
+  github: "GitHub",
   okta: "Okta",
   pocketid: "PocketID",
   microsoft: "Microsoft",

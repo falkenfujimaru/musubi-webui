@@ -80,10 +80,11 @@ export enum IdentityProvider {
 }
 
 export type SSOIdentityProviderType =
+  | "google"
+  | "github"
   | "oidc"
   | "zitadel"
   | "entra"
-  | "google"
   | "okta"
   | "pocketid"
   | "microsoft"
@@ -95,8 +96,9 @@ export const SSOIdentityProviderOptions: {
   value: SSOIdentityProviderType;
   label: string;
 }[] = [
-  { value: "oidc", label: "OIDC (Generic)" },
   { value: "google", label: "Google" },
+  { value: "github", label: "GitHub" },
+  { value: "oidc", label: "OIDC (Generic)" },
   { value: "microsoft", label: "Microsoft" },
   { value: "entra", label: "Microsoft Entra" },
   { value: "okta", label: "Okta" },

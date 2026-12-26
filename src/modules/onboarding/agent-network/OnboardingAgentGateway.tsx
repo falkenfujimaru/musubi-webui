@@ -248,7 +248,7 @@ const GatewayChoice = ({
             <IntentCard
               title={"Managed proxy"}
               description={
-                "NetBird runs a dedicated, private proxy for your account."
+                "Musubi runs a dedicated, private proxy for your account."
               }
               icon={<CloudIcon size={18} className={"text-nb-gray-400"} />}
               onClick={onManaged}
@@ -585,7 +585,7 @@ const NewProxyGateway = ({
         <>
           Agent Network is served from your proxy at{" "}
           <span className={"font-mono text-nb-gray-100"}>{domain}</span> once it
-          connects to NetBird.
+          connects to Musubi.
         </>
       }
       onBack={onBack}
@@ -623,7 +623,7 @@ const SelfDeployStatus = ({
     <LiveStatus message={selfDeployAnnouncement(phase, bootstrap)} />
     {phase === "waiting" && (
       <StatusLine status={"active"}>
-        Waiting for your proxy to connect to NetBird…
+        Waiting for your proxy to connect to Musubi…
       </StatusLine>
     )}
     {phase === "found" && (

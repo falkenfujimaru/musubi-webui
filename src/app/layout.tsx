@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import AppLayout from "@/layouts/AppLayout";
 
 export const metadata: Metadata = {
-  title: `${globalMetaTitle}`,
+  title: `ムスビ ${globalMetaTitle} — Sovereign WireGuard® Mesh Network`,
   description:
-    "Musubi is a self-hosted peer-to-peer mesh network and centralized access control system in a single open-source platform",
+    "ムスビ Musubi binds every rig, cloud box, and AI agent into one encrypted WireGuard® P2P mesh—zero open ports, post-quantum Rosenpass ready, self-hosted on Futago.",
 };
 export default AppLayout;

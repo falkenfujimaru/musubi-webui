@@ -1,7 +1,7 @@
 import Image from "next/image";
 import * as React from "react";
 import { memo } from "react";
-import NetBirdLogo from "@/assets/netbird.svg";
+import MusubiLogo from "@/assets/musubi.svg";
 
 type Props = {
   size?: number;
@@ -10,8 +10,8 @@ type Props = {
 function NetBirdIcon({ size = 16, className }: Props) {
   return (
     <Image
-      src={NetBirdLogo}
-      alt={"Netbird Icon"}
+      src={MusubiLogo}
+      alt={"Musubi Icon"}
       width={size}
       className={className}
     />

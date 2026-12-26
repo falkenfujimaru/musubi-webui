@@ -33,8 +33,8 @@ export type UserSelectOption = {
 const searchPredicate = (item: UserSelectOption, query: string) => {
   const lowerCaseQuery = query.toLowerCase();
   if (
-    item.email === "NetBird" &&
-    "NetBird System".toLowerCase().includes(lowerCaseQuery)
+    item.email === "Musubi" &&
+    "Musubi System".toLowerCase().includes(lowerCaseQuery)
   )
     return true;
   if (item.name.toLowerCase().includes(lowerCaseQuery)) return true;
@@ -117,14 +117,14 @@ export function UsersDropdownSelector({
                     "initials-avatar w-5 h-5 rounded-full flex items-center justify-center text-neutral-700 dark:text-white uppercase text-[9px] font-medium bg-nb-gray-900"
                   }
                   style={getAvatarStyle(
-                    selectedUser?.email === "NetBird"
+                    selectedUser?.email === "Musubi"
                       ? "#808080"
                       : generateColorFromString(
                           selectedUser?.name || selectedUser?.id || "System User",
                         ),
                   )}
                 >
-                  {selectedUser?.email === "NetBird" ? (
+                  {selectedUser?.email === "Musubi" ? (
                     <Cog size={12} />
                   ) : (
                     selectedUser?.name?.charAt(0) || selectedUser?.id?.charAt(0)
@@ -133,7 +133,7 @@ export function UsersDropdownSelector({
                 <div className={"flex items-center gap-2"}>
                   <TextWithTooltip
                     text={
-                      selectedUser?.email === "NetBird"
+                      selectedUser?.email === "Musubi"
                         ? "System"
                         : selectedUser?.name
                     }
@@ -197,7 +197,7 @@ export function UsersDropdownSelector({
                 toggle(item.email);
               }}
               renderItem={(user) => {
-                const isSystemUser = user.email === "NetBird";
+                const isSystemUser = user.email === "Musubi";
 
                 return (
                   <div className={"flex items-center gap-2 w-full"}>
@@ -236,7 +236,7 @@ export function UsersDropdownSelector({
                         }
                       >
                         <TextWithTooltip
-                          text={user?.email || "NetBird"}
+                          text={user?.email || "Musubi"}
                           maxChars={20}
                         />
                       </span>

@@ -30,7 +30,7 @@ export default function EventStreamingTab() {
             <div>
               <h1>Event Streaming</h1>
               <Paragraph>
-                Stream NetBird audit and traffic events to the third-party
+                Stream Musubi audit and traffic events to the third-party
                 services you already use.
                 <InlineLink
                   href={

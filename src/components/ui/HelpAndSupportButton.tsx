@@ -102,7 +102,7 @@ export default function HelpAndSupportButton() {
         >
           <div className={"flex gap-3 items-center"}>
             <MessagesSquareIcon size={14} />
-            NetBird Forum
+            Musubi Forum
           </div>
           <DropdownMenuShortcut>
             <ArrowUpRightIcon size={16} />
@@ -116,7 +116,7 @@ export default function HelpAndSupportButton() {
         >
           <div className={"flex gap-3 items-center"}>
             <FaDiscord size={14} />
-            NetBird Discord
+            Musubi Discord
           </div>
           <DropdownMenuShortcut>
             <ArrowUpRightIcon size={16} />

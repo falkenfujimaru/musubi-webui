@@ -14,8 +14,9 @@ type ThemeContextValue = {
   setTheme: (theme: Theme) => void;
 };
 
-const STORAGE_KEY = "netbird-theme";
-const DEFAULT_THEME: Theme = "dark";
+const STORAGE_KEY = "musubi-theme";
+const LEGACY_STORAGE_KEY = "netbird-theme";
+const DEFAULT_THEME: Theme = "light";
 const SYSTEM_QUERY = "(prefers-color-scheme: dark)";
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
@@ -24,16 +25,13 @@ const ThemeContext = React.createContext<ThemeContextValue | null>(null);
    in development the same misuse throws instead. */
 const FALLBACK_CONTEXT: ThemeContextValue = {
   theme: DEFAULT_THEME,
-  resolvedTheme: "dark",
+  resolvedTheme: "light",
   setTheme: () => undefined,
 };
 
 /* Both inputs are exposed as external stores so the server render and the
-   hydration pass agree on DEFAULT_THEME (the html element ships with the
-   `dark` class), and React then re-renders with the real client value.
-   Reading localStorage / matchMedia in a useState initializer instead made
-   the first client render disagree with the server HTML — e.g.
-   DarkModeToggle's aria-pressed — and trip hydration warnings. */
+   hydration pass agree on DEFAULT_THEME (Shinobi Light by default), and React
+   then re-renders with the real client value without hydration mismatch. */
 
 const isTheme = (value: unknown): value is Theme =>
   value === "light" || value === "dark" || value === "system";
@@ -46,7 +44,9 @@ const themeListeners = new Set<() => void>();
 const getStoredTheme = (): Theme => {
   if (sessionTheme) return sessionTheme;
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored =
+      localStorage.getItem(STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_STORAGE_KEY);
     if (isTheme(stored)) return stored;
   } catch {
     // fall through to the default
@@ -69,6 +69,7 @@ const subscribeTheme = (onChange: () => void) => {
 const writeTheme = (next: Theme) => {
   try {
     localStorage.setItem(STORAGE_KEY, next);
+    localStorage.setItem(LEGACY_STORAGE_KEY, next);
     sessionTheme = null;
   } catch {
     sessionTheme = next;
@@ -79,7 +80,7 @@ const writeTheme = (next: Theme) => {
 const getSystemTheme = (): ResolvedTheme =>
   window.matchMedia(SYSTEM_QUERY).matches ? "dark" : "light";
 
-const getServerSystemTheme = (): ResolvedTheme => "dark";
+const getServerSystemTheme = (): ResolvedTheme => "light";
 
 /* For code that runs outside React, or before the store has hydrated. */
 export const readTheme = (): Pick<

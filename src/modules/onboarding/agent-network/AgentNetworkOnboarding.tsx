@@ -50,7 +50,7 @@ type Props = {
   // OnboardingProvider) so a refresh resumes where the operator left off.
   onStepChange: (step: AgentStep) => void;
   // gatewayStep adds the gateway step before the provider step, for the
-  // NetBird Cloud signups where a managed gateway can be offered.
+  // Musubi Cloud signups where a managed gateway can be offered.
   gatewayStep: boolean;
   // existingAccount marks an account that existed before its Agent Network
   // onboarding: it already has devices, groups and policies of its own, so it

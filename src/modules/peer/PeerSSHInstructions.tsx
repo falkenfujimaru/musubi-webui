@@ -92,12 +92,12 @@ export const PeerSSHInstructions = ({
               {client === "cli" && (
                 <>
                   <p className={"font-normal"}>
-                    If you are using NetBird via CLI, you can enable SSH by
+                    If you are using Musubi via CLI, you can enable SSH by
                     running{" "}
                     {isWindows
                       ? "these commands in an elevated prompt"
                       : "these commands as root"}
-                    . Run the first one only if NetBird is already running. On a
+                    . Run the first one only if Musubi is already running. On a
                     machine where you do not have those rights, an administrator
                     has to run them.
                   </p>
@@ -112,8 +112,8 @@ export const PeerSSHInstructions = ({
 
               {client === "gui" && (
                 <p className={"font-normal"}>
-                  If you are using NetBird via the Desktop Client, click on the
-                  NetBird tray icon, open <Mark>Settings</Mark> and turn on{" "}
+                  If you are using Musubi via the Desktop Client, click on the
+                  Musubi tray icon, open <Mark>Settings</Mark> and turn on{" "}
                   <Mark>Enable SSH Server</Mark> on the <Mark>SSH</Mark> tab. To
                   log in as {isWindows ? "an administrator" : "root"}, enable{" "}
                   <Mark>Allow Root Login</Mark> on the same tab.
@@ -122,7 +122,7 @@ export const PeerSSHInstructions = ({
 
               {client === "android" && (
                 <p className={"font-normal"}>
-                  If you are using NetBird on Android, open the app, tap{" "}
+                  If you are using Musubi on Android, open the app, tap{" "}
                   <Mark>Settings</Mark>, then <Mark>Advanced</Mark> and turn on{" "}
                   <Mark>Enable SSH Server</Mark>.
                 </p>
@@ -133,7 +133,7 @@ export const PeerSSHInstructions = ({
               <p className={"font-normal"}>
                 {peerRequiresSSHPolicy
                   ? "SSH requires an explicit access control policy to allow SSH connections to this machine."
-                  : "Starting from NetBird v0.61.0, SSH requires an explicit access control policy to allow SSH connections to this machine."}
+                  : "Starting from Musubi v0.61.0, SSH requires an explicit access control policy to allow SSH connections to this machine."}
               </p>
               <div className={"mt-2"}>
                 <Button
@@ -147,7 +147,7 @@ export const PeerSSHInstructions = ({
             </Steps.Step>
             <Steps.Step step={3} line={false}>
               <p className={"font-normal"}>
-                Once the NetBird SSH server is enabled on the client, <br />
+                Once the Musubi SSH server is enabled on the client, <br />
                 click <Mark>Finish Setup</Mark> below to complete the setup.
               </p>
             </Steps.Step>

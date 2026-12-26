@@ -85,7 +85,7 @@ const AvailableOnPlanText = ({
   if (!isNetBirdCloud()) {
       return (
       <>
-        {featureText} {isOrAre} available with a NetBird Enterprise commercial license, or on NetBird Cloud with the {teamOrBusiness}
+        {featureText} {isOrAre} available with a Musubi Enterprise commercial license, or on Musubi Cloud with the {teamOrBusiness}
       </>
       )
   }

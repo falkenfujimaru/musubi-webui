@@ -64,7 +64,7 @@ export const SelectUserNode = ({ data, id }: UserNodeProps) => {
                       }
                     >
                       <TextWithTooltip
-                        text={user?.email || "NetBird"}
+                        text={user?.email || "Musubi"}
                         maxChars={20}
                       />
                     </span>

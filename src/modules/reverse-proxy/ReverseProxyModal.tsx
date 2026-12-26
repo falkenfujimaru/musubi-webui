@@ -569,7 +569,7 @@ export default function ReverseProxyModal({
     () =>
       isL4Mode
         ? "Forward traffic directly to your backend service."
-        : "Expose services securely through NetBird's reverse proxy.",
+        : "Expose services securely through Musubi's reverse proxy.",
     [isL4Mode],
   );
 
@@ -646,7 +646,7 @@ export default function ReverseProxyModal({
 
               {isPrivate && accessGroups.length === 0 && (
                 <Paragraph className={"!text-yellow-400 !text-xs !mt-0"}>
-                  NetBird-only is on but no access groups are set. Open it
+                  Musubi-only is on but no access groups are set. Open it
                   on the Authentication tab and pick at least one group.
                 </Paragraph>
               )}
@@ -693,10 +693,10 @@ export default function ReverseProxyModal({
                       label={
                         <>
                           <NetworkIcon size={15} />
-                          NetBird-Only Access
+                          Musubi-Only Access
                         </>
                       }
-                      description="Reachable only from connected peers in the selected NetBird groups."
+                      description="Reachable only from connected peers in the selected Musubi groups."
                       enabled={isPrivate}
                       onClick={() => {
                         setNetBirdOnlyModalOpen(true);
@@ -712,7 +712,7 @@ export default function ReverseProxyModal({
                       className={"w-full"}
                       content={
                         <div className={"text-xs max-w-xs"}>
-                          NetBird-Only Access requires a proxy cluster with
+                          Musubi-Only Access requires a proxy cluster with
                           at least one connected embedded proxy (
                           <code>netbird proxy</code>). The selected cluster
                           doesn't have one. Connect an embedded proxy to
@@ -725,10 +725,10 @@ export default function ReverseProxyModal({
                         label={
                           <>
                             <NetworkIcon size={15} />
-                            NetBird-Only Access
+                            Musubi-Only Access
                           </>
                         }
-                        description="Reachable only from connected peers in the selected NetBird groups."
+                        description="Reachable only from connected peers in the selected Musubi groups."
                         enabled={isPrivate}
                         disabled={true}
                         onClick={() => {
@@ -805,8 +805,8 @@ export default function ReverseProxyModal({
                     />
                   }
                 >
-                  This service is accessible via NetBird only. An allow rule
-                  for the NetBird network range is applied by default. Any
+                  This service is accessible via Musubi only. An allow rule
+                  for the Musubi network range is applied by default. Any
                   rules you add here are layered on top.
                 </Callout>
               )}
@@ -1111,7 +1111,7 @@ export default function ReverseProxyModal({
             setBaseDomain(cluster);
           }
           // Cluster targets are reached over the WireGuard overlay, so
-          // the only callers that ever hit the proxy are NetBird peers.
+          // the only callers that ever hit the proxy are Musubi peers.
           // Auto-flip the service to NetBird-only so the auth model
           // matches the wire reality instead of advertising SSO/PW/PIN
           // that no public client could ever exercise. No-op when

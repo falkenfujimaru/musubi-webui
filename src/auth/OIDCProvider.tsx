@@ -73,11 +73,24 @@ export default function OIDCProvider({ children }: Props) {
     setMounted(true);
   }, []);
 
-  // We bypass authentication for pages that do not require auth.
-  // E.g., when we just want to show installation steps for public.
-  // Or the instance setup wizard for first-time setup.
-  // Or the invite acceptance page for new users.
-  if (path === "/install" || path === "/setup" || path?.startsWith("/invite"))
+  // We bypass authentication for pages that do not require auth:
+  // - "/" public Musubi landing page (unless handling an OIDC #callback / #silent-callback)
+  // - "/install" public agent install steps
+  // - "/setup" first-time instance setup wizard
+  // - "/invite*" new user invite acceptance
+  const isOidcCallback =
+    typeof window !== "undefined" &&
+    (window.location.hash.startsWith("#callback") ||
+      window.location.hash.startsWith("#silent-callback") ||
+      (window.location.search.includes("code=") &&
+        window.location.search.includes("state=")));
+
+  if (
+    (path === "/" && !isOidcCallback) ||
+    path === "/install" ||
+    path === "/setup" ||
+    path?.startsWith("/invite")
+  )
     return children;
 
   return mounted && providerConfig ? (

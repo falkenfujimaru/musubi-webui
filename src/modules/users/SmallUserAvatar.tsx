@@ -26,12 +26,12 @@ export const SmallUserAvatar = ({
         className,
       )}
       style={getAvatarStyle(
-        email === "NetBird"
+        email === "Musubi"
           ? "#808080"
           : generateColorFromString(name || id || "System User"),
       )}
     >
-      {email === "NetBird" ? (
+      {email === "Musubi" ? (
         <Cog size={14} />
       ) : (
         name?.charAt(0) || id?.charAt(0)

@@ -56,6 +56,7 @@ const issuerHints: Partial<Record<SSOIdentityProviderType, string>> = {
 const defaultNames: Record<SSOIdentityProviderType, string> = {
   oidc: "Generic OIDC",
   google: "Google",
+  github: "GitHub",
   microsoft: "Microsoft",
   entra: "Microsoft Entra",
   okta: "Okta",
@@ -93,14 +94,15 @@ export default function IdentityProviderModal({
   );
 
   const [type, setType] = useState<SSOIdentityProviderType>(
-    provider?.type ?? "oidc",
+    provider?.type ?? "google",
   );
-  const [name, setName] = useState(provider?.name ?? "");
+  const [name, setName] = useState(provider?.name ?? "Google");
   const [issuer, setIssuer] = useState(provider?.issuer ?? "");
   const [clientId, setClientId] = useState(provider?.client_id ?? "");
   const [clientSecret, setClientSecret] = useState("");
 
-  const requiresIssuer = type !== "google" && type !== "microsoft";
+  const requiresIssuer =
+    type !== "google" && type !== "github" && type !== "microsoft";
 
   const clientIdChanged = isEditing && trim(clientId) !== provider?.client_id;
 
