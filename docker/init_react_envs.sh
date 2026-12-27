@@ -40,8 +40,8 @@ if [[ -z "${USE_AUTH0}" ]]; then
     fi
 fi
 
-if [[ -z "${NETBIRD_MGMT_API_ENDPOINT}" ]]; then
-    echo "NETBIRD_MGMT_API_ENDPOINT environment variable must be set"
+if [[ -z "${MUSUBI_MGMT_API_ENDPOINT}" ]]; then
+    echo "MUSUBI_MGMT_API_ENDPOINT environment variable must be set"
     exit 1
 fi
 
@@ -54,40 +54,40 @@ export AUTH_SILENT_REDIRECT_URI=${AUTH_SILENT_REDIRECT_URI}
 export USE_AUTH0=${USE_AUTH0:-true}
 export AUTH_SUPPORTED_SCOPES=${AUTH_SUPPORTED_SCOPES:-openid profile email api offline_access email_verified}
 
-export NETBIRD_MGMT_API_ENDPOINT=$(echo $NETBIRD_MGMT_API_ENDPOINT | sed -E 's/(:80|:443)$//')
-export NETBIRD_MGMT_GRPC_API_ENDPOINT=${NETBIRD_MGMT_GRPC_API_ENDPOINT}
-export NETBIRD_HOTJAR_TRACK_ID=${NETBIRD_HOTJAR_TRACK_ID}
-export NETBIRD_GOOGLE_ANALYTICS_ID=${NETBIRD_GOOGLE_ANALYTICS_ID}
-export NETBIRD_GOOGLE_TAG_MANAGER_ID=${NETBIRD_GOOGLE_TAG_MANAGER_ID}
-export NETBIRD_TOKEN_SOURCE=${NETBIRD_TOKEN_SOURCE:-accessToken}
-export NETBIRD_DRAG_QUERY_PARAMS=${NETBIRD_DRAG_QUERY_PARAMS:-false}
-export NETBIRD_AUTH_SERVICE_URL=${NETBIRD_AUTH_SERVICE_URL}
-export NETBIRD_WASM_PATH=${NETBIRD_WASM_PATH}
-export NETBIRD_CSP=${NETBIRD_CSP}
-export NETBIRD_LICENSED=${NETBIRD_LICENSED:-false}
-export NETBIRD_CLOUD=${NETBIRD_CLOUD:-false}
-export NETBIRD_AGENT_NETWORK_ONLY=${NETBIRD_AGENT_NETWORK_ONLY:-false}
-export NETBIRD_AGENT_NETWORK_ENABLED=${NETBIRD_AGENT_NETWORK_ENABLED:-false}
-export NETBIRD_HUBSPOT_PORTAL_ID=${NETBIRD_HUBSPOT_PORTAL_ID}
-export NETBIRD_HUBSPOT_SIGNUP_FORM_ID=${NETBIRD_HUBSPOT_SIGNUP_FORM_ID}
-export NETBIRD_HUBSPOT_ONBOARDING_FORM_ID=${NETBIRD_HUBSPOT_ONBOARDING_FORM_ID}
-export NETBIRD_HUBSPOT_SURVEY_FORM_ID=${NETBIRD_HUBSPOT_SURVEY_FORM_ID}
-export NETBIRD_MATOMO_URL=${NETBIRD_MATOMO_URL}
-export NETBIRD_MATOMO_SITE_ID=${NETBIRD_MATOMO_SITE_ID}
-export NETBIRD_ANALYTICS_EXCLUDED_EMAILS=${NETBIRD_ANALYTICS_EXCLUDED_EMAILS}
-export NETBIRD_ASSISTANT_API_ENDPOINT=${NETBIRD_ASSISTANT_API_ENDPOINT}
+export MUSUBI_MGMT_API_ENDPOINT=$(echo $MUSUBI_MGMT_API_ENDPOINT | sed -E 's/(:80|:443)$//')
+export MUSUBI_MGMT_GRPC_API_ENDPOINT=${MUSUBI_MGMT_GRPC_API_ENDPOINT}
+export MUSUBI_HOTJAR_TRACK_ID=${MUSUBI_HOTJAR_TRACK_ID}
+export MUSUBI_GOOGLE_ANALYTICS_ID=${MUSUBI_GOOGLE_ANALYTICS_ID}
+export MUSUBI_GOOGLE_TAG_MANAGER_ID=${MUSUBI_GOOGLE_TAG_MANAGER_ID}
+export MUSUBI_TOKEN_SOURCE=${MUSUBI_TOKEN_SOURCE:-accessToken}
+export MUSUBI_DRAG_QUERY_PARAMS=${MUSUBI_DRAG_QUERY_PARAMS:-false}
+export MUSUBI_AUTH_SERVICE_URL=${MUSUBI_AUTH_SERVICE_URL}
+export MUSUBI_WASM_PATH=${MUSUBI_WASM_PATH}
+export MUSUBI_CSP=${MUSUBI_CSP}
+export MUSUBI_LICENSED=${MUSUBI_LICENSED:-false}
+export MUSUBI_CLOUD=${MUSUBI_CLOUD:-false}
+export MUSUBI_AGENT_NETWORK_ONLY=${MUSUBI_AGENT_NETWORK_ONLY:-false}
+export MUSUBI_AGENT_NETWORK_ENABLED=${MUSUBI_AGENT_NETWORK_ENABLED:-false}
+export MUSUBI_HUBSPOT_PORTAL_ID=${MUSUBI_HUBSPOT_PORTAL_ID}
+export MUSUBI_HUBSPOT_SIGNUP_FORM_ID=${MUSUBI_HUBSPOT_SIGNUP_FORM_ID}
+export MUSUBI_HUBSPOT_ONBOARDING_FORM_ID=${MUSUBI_HUBSPOT_ONBOARDING_FORM_ID}
+export MUSUBI_HUBSPOT_SURVEY_FORM_ID=${MUSUBI_HUBSPOT_SURVEY_FORM_ID}
+export MUSUBI_MATOMO_URL=${MUSUBI_MATOMO_URL}
+export MUSUBI_MATOMO_SITE_ID=${MUSUBI_MATOMO_SITE_ID}
+export MUSUBI_ANALYTICS_EXCLUDED_EMAILS=${MUSUBI_ANALYTICS_EXCLUDED_EMAILS}
+export MUSUBI_ASSISTANT_API_ENDPOINT=${MUSUBI_ASSISTANT_API_ENDPOINT}
 
 # Bare origin only: the value is written into the CSP connect-src below.
-if [[ -n "${NETBIRD_ASSISTANT_API_ENDPOINT}" && ! "${NETBIRD_ASSISTANT_API_ENDPOINT}" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?/?$ ]]; then
-    echo "NETBIRD_ASSISTANT_API_ENDPOINT is not a bare http(s) origin; the assistant stays off." >&2
-    export NETBIRD_ASSISTANT_API_ENDPOINT=""
+if [[ -n "${MUSUBI_ASSISTANT_API_ENDPOINT}" && ! "${MUSUBI_ASSISTANT_API_ENDPOINT}" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?/?$ ]]; then
+    echo "MUSUBI_ASSISTANT_API_ENDPOINT is not a bare http(s) origin; the assistant stays off." >&2
+    export MUSUBI_ASSISTANT_API_ENDPOINT=""
 fi
 # A permanent banner for this deployment, shown to every user; empty for none.
-export NETBIRD_ANNOUNCEMENT=${NETBIRD_ANNOUNCEMENT}
+export MUSUBI_ANNOUNCEMENT=${MUSUBI_ANNOUNCEMENT}
 
 # The build ships a robots.txt that disallows everything.
 # Deployments that want their homepage and install page in search results opt in here.
-if [[ "${NETBIRD_ALLOW_SEARCH_INDEXING}" == "true" ]]; then
+if [[ "${MUSUBI_ALLOW_SEARCH_INDEXING}" == "true" ]]; then
     cat > /usr/share/nginx/html/robots.txt <<'ROBOTS'
 User-agent: *
 Allow: /$
@@ -97,20 +97,20 @@ Disallow: /
 ROBOTS
 fi
 
-echo "NetBird latest version: ${NETBIRD_LATEST_VERSION}"
+echo "Musubi latest version: ${MUSUBI_LATEST_VERSION}"
 
 # Build CSP
-FIRST_PARTY_CSP="pkgs.netbird.io"
-FIRST_PARTY_CSP_CONNECT_SRC="wss://*.netbird.io"
+FIRST_PARTY_CSP=""
+FIRST_PARTY_CSP_CONNECT_SRC=""
 THIRD_PARTY_CSP="*.licdn.com *.linkedin.com *.vector.co *.sibforms.com *.hotjar.com *.hotjar.io *.redditstatic.com pixel-config.reddit.com *.clarity.ms c.bing.com *.microsoft.com googleads.g.doubleclick.net pagead2.googlesyndication.com www.google.com www.googleadservices.com *.google-analytics.com *.googletagmanager.com analytics.google.com *.hubapi.com *.hs-banner.com *.hubspot.com *.hubspot.net js.hs-analytics.com *.hsforms.net *.hscollectedforms.net *.hs-analytics.net *.hsforms.com track.hubspot.com *.hsadspixel.net static.hsappstatic.net"
-THIRD_PARTY_CSP_CONNECT_SRC="https://api.github.com/repos/netbirdio/netbird/releases/latest wss://ws.hotjar.com https://api.hetzner.cloud https://api.digitalocean.com"
+THIRD_PARTY_CSP_CONNECT_SRC="wss://ws.hotjar.com https://api.hetzner.cloud https://api.digitalocean.com"
 THIRD_PARTY_CSP_SCRIPT_SRC="'sha256-7knV6EIjKUvCpYWE2rCYx8dYV2WCNb2bpTuitFXzBcA=' *.hs-scripts.com"
 
 CSP_DOMAINS=""
 CSP_DOMAINS_CONNECT_SRC=""
 
-if [[ -n "${NETBIRD_CSP}" ]]; then
-    CSP_DOMAINS="$CSP_DOMAINS $NETBIRD_CSP"
+if [[ -n "${MUSUBI_CSP}" ]]; then
+    CSP_DOMAINS="$CSP_DOMAINS $MUSUBI_CSP"
 fi
 
 # Add AUTH_AUTHORITY to CSP
@@ -125,33 +125,33 @@ if [[ -n "${AUTH_AUDIENCE}" && ("${AUTH_AUDIENCE}" == *"http://"* || "${AUTH_AUD
     CSP_DOMAINS="$CSP_DOMAINS $AUTH_AUDIENCE"
 fi
 
-# Add NETBIRD_AUTH_SERVICE_URL to CSP
-if [[ -n "${NETBIRD_AUTH_SERVICE_URL}" ]]; then
-    CSP_DOMAINS="$CSP_DOMAINS $NETBIRD_AUTH_SERVICE_URL"
+# Add MUSUBI_AUTH_SERVICE_URL to CSP
+if [[ -n "${MUSUBI_AUTH_SERVICE_URL}" ]]; then
+    CSP_DOMAINS="$CSP_DOMAINS $MUSUBI_AUTH_SERVICE_URL"
 fi
 
-# Add NETBIRD_MGMT_API_ENDPOINT to CSP
-if [[ -n "${NETBIRD_MGMT_API_ENDPOINT}" ]]; then
-    MGMT_DOMAIN=$(echo "$NETBIRD_MGMT_API_ENDPOINT" | sed -E 's|https?://||' | cut -d'/' -f1 | cut -d':' -f1)
+# Add MUSUBI_MGMT_API_ENDPOINT to CSP
+if [[ -n "${MUSUBI_MGMT_API_ENDPOINT}" ]]; then
+    MGMT_DOMAIN=$(echo "$MUSUBI_MGMT_API_ENDPOINT" | sed -E 's|https?://||' | cut -d'/' -f1 | cut -d':' -f1)
     if [[ -n "$MGMT_DOMAIN" ]]; then
-        if [[ "$NETBIRD_MGMT_API_ENDPOINT" == https://* ]]; then
-            CSP_DOMAINS="$CSP_DOMAINS $NETBIRD_MGMT_API_ENDPOINT"
+        if [[ "$MUSUBI_MGMT_API_ENDPOINT" == https://* ]]; then
+            CSP_DOMAINS="$CSP_DOMAINS $MUSUBI_MGMT_API_ENDPOINT"
             CSP_DOMAINS_CONNECT_SRC="$CSP_DOMAINS_CONNECT_SRC wss://$MGMT_DOMAIN"
-        elif [[ "$NETBIRD_MGMT_API_ENDPOINT" == http://* ]]; then
-            CSP_DOMAINS="$CSP_DOMAINS $NETBIRD_MGMT_API_ENDPOINT"
+        elif [[ "$MUSUBI_MGMT_API_ENDPOINT" == http://* ]]; then
+            CSP_DOMAINS="$CSP_DOMAINS $MUSUBI_MGMT_API_ENDPOINT"
             CSP_DOMAINS_CONNECT_SRC="$CSP_DOMAINS_CONNECT_SRC ws://$MGMT_DOMAIN"
         fi
     fi
 fi
 
-if [[ -n "${NETBIRD_ASSISTANT_API_ENDPOINT}" ]]; then
-    CSP_DOMAINS_CONNECT_SRC="$CSP_DOMAINS_CONNECT_SRC $NETBIRD_ASSISTANT_API_ENDPOINT"
+if [[ -n "${MUSUBI_ASSISTANT_API_ENDPOINT}" ]]; then
+    CSP_DOMAINS_CONNECT_SRC="$CSP_DOMAINS_CONNECT_SRC $MUSUBI_ASSISTANT_API_ENDPOINT"
 fi
 
-if [[ -n "${NETBIRD_MATOMO_URL}" ]]; then
-    MATOMO_ORIGIN=$(echo "$NETBIRD_MATOMO_URL" | sed -E 's|^([a-z]+://[^/]+).*|\1|')
+if [[ -n "${MUSUBI_MATOMO_URL}" ]]; then
+    MATOMO_ORIGIN=$(echo "$MUSUBI_MATOMO_URL" | sed -E 's|^([a-z]+://[^/]+).*|\1|')
     CSP_DOMAINS="$CSP_DOMAINS $MATOMO_ORIGIN"
-    if [[ "$NETBIRD_MATOMO_URL" == *".matomo.cloud"* ]]; then
+    if [[ "$MUSUBI_MATOMO_URL" == *".matomo.cloud"* ]]; then
         CSP_DOMAINS="$CSP_DOMAINS https://cdn.matomo.cloud"
     fi
 fi
@@ -182,7 +182,7 @@ CSP_SCRIPT_SRC=$(echo $CSP_SCRIPT_SRC | tr ' ' '\n' | sort -u | tr '\n' ' ' | se
 # working http/ws endpoints to unreachable https/wss. Emit it only when the backend
 # is served over https, matching the ws:// vs wss:// scheme logic above.
 CSP_UPGRADE_INSECURE=" upgrade-insecure-requests;"
-if [[ "$NETBIRD_MGMT_API_ENDPOINT" == http://* || "$AUTH_AUTHORITY" == http://* ]]; then
+if [[ "$MUSUBI_MGMT_API_ENDPOINT" == http://* || "$AUTH_AUTHORITY" == http://* ]]; then
     CSP_UPGRADE_INSECURE=""
 fi
 
@@ -198,7 +198,7 @@ sed -i "s|add_header Content-Security-Policy \"[^\"]*\" always;|$CSP_HEADER|g" /
 }
 
 # replace ENVs in the config
-ENV_STR="\$\$USE_AUTH0 \$\$AUTH_AUDIENCE \$\$AUTH_AUTHORITY \$\$AUTH_CLIENT_ID \$\$AUTH_CLIENT_SECRET \$\$AUTH_SUPPORTED_SCOPES \$\$NETBIRD_MGMT_API_ENDPOINT \$\$NETBIRD_MGMT_GRPC_API_ENDPOINT \$\$NETBIRD_HOTJAR_TRACK_ID \$\$NETBIRD_GOOGLE_ANALYTICS_ID \$\$NETBIRD_GOOGLE_TAG_MANAGER_ID \$\$AUTH_REDIRECT_URI \$\$AUTH_SILENT_REDIRECT_URI \$\$NETBIRD_TOKEN_SOURCE \$\$NETBIRD_DRAG_QUERY_PARAMS \$\$NETBIRD_AUTH_SERVICE_URL \$\$NETBIRD_WASM_PATH \$\$NETBIRD_LICENSED \$\$NETBIRD_CLOUD \$\$NETBIRD_AGENT_NETWORK_ONLY \$\$NETBIRD_AGENT_NETWORK_ENABLED \$\$NETBIRD_HUBSPOT_PORTAL_ID \$\$NETBIRD_HUBSPOT_SIGNUP_FORM_ID \$\$NETBIRD_HUBSPOT_ONBOARDING_FORM_ID \$\$NETBIRD_HUBSPOT_SURVEY_FORM_ID \$\$NETBIRD_MATOMO_URL \$\$NETBIRD_MATOMO_SITE_ID \$\$NETBIRD_ANALYTICS_EXCLUDED_EMAILS \$\$NETBIRD_ASSISTANT_API_ENDPOINT \$\$NETBIRD_ANNOUNCEMENT"
+ENV_STR="\$\$USE_AUTH0 \$\$AUTH_AUDIENCE \$\$AUTH_AUTHORITY \$\$AUTH_CLIENT_ID \$\$AUTH_CLIENT_SECRET \$\$AUTH_SUPPORTED_SCOPES \$\$MUSUBI_MGMT_API_ENDPOINT \$\$MUSUBI_MGMT_GRPC_API_ENDPOINT \$\$MUSUBI_HOTJAR_TRACK_ID \$\$MUSUBI_GOOGLE_ANALYTICS_ID \$\$MUSUBI_GOOGLE_TAG_MANAGER_ID \$\$AUTH_REDIRECT_URI \$\$AUTH_SILENT_REDIRECT_URI \$\$MUSUBI_TOKEN_SOURCE \$\$MUSUBI_DRAG_QUERY_PARAMS \$\$MUSUBI_AUTH_SERVICE_URL \$\$MUSUBI_WASM_PATH \$\$MUSUBI_LICENSED \$\$MUSUBI_CLOUD \$\$MUSUBI_AGENT_NETWORK_ONLY \$\$MUSUBI_AGENT_NETWORK_ENABLED \$\$MUSUBI_HUBSPOT_PORTAL_ID \$\$MUSUBI_HUBSPOT_SIGNUP_FORM_ID \$\$MUSUBI_HUBSPOT_ONBOARDING_FORM_ID \$\$MUSUBI_HUBSPOT_SURVEY_FORM_ID \$\$MUSUBI_MATOMO_URL \$\$MUSUBI_MATOMO_SITE_ID \$\$MUSUBI_ANALYTICS_EXCLUDED_EMAILS \$\$MUSUBI_ASSISTANT_API_ENDPOINT \$\$MUSUBI_ANNOUNCEMENT"
 
 OIDC_TRUSTED_DOMAINS="/usr/share/nginx/html/OidcTrustedDomains.js"
 envsubst "$ENV_STR" < "$OIDC_TRUSTED_DOMAINS".tmpl > "$OIDC_TRUSTED_DOMAINS"

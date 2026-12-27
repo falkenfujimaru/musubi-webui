@@ -36,7 +36,7 @@ interface Config {
   matomoSiteId?: string;
   analyticsExcludedEmails: string[];
   // announcement: text the operator wants every user of this deployment to
-  // see in a permanent banner (NETBIRD_ANNOUNCEMENT), e.g. which environment
+  // see in a permanent banner (MUSUBI_ANNOUNCEMENT), e.g. which environment
   // or backend instance a dashboard belongs to. Unset for none.
   announcement?: string;
 }
@@ -92,7 +92,7 @@ const loadConfig = (): Config => {
     googleTagManagerID: configJson?.googleTagManagerID || undefined,
     authServiceUrl: configJson?.authServiceUrl ?? undefined,
     wasmPath:
-      configJson?.wasmPath || "https://pkgs.netbird.io/wasm/client/v0.85.0",
+      configJson?.wasmPath || "",
     licensed: configJson?.licensed === "true",
     cloud: configJson?.cloud === "true",
     agentNetworkOnly: configJson?.agentNetworkOnly === "true",
